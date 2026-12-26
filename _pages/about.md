@@ -42,7 +42,7 @@ My research goal is to develop robust aerodynamic models by integrating physics-
 ---
 
 ## 🛠️ Research Projects & Portfolio
-{% for post in site.portfolio reversed %}
+{% for post in site.portfolio %}
   {% include archive-single.html %}
 {% endfor %}
 
