@@ -1,0 +1,59 @@
+---
+title: "ALBATROS: Hybrid Lattice-Boltzmann and RANS Overset Solver"
+excerpt: "A C++/CUDA flow solver for rotors and airfoils (private repository). Body-fitted grids that turn with the blades are solved with an implicit compressible finite-difference method, the wake is solved with a compressible lattice Boltzmann method on Cartesian boxes, and the two are coupled by overset interpolation. It computes hover, forward flight and rotor noise on one GPU."
+collection: portfolio
+permalink: /portfolio/portfolio-7-albatros/
+---
+
+![Repository: private](https://img.shields.io/badge/Repository-Private-lightgrey?logo=github)
+
+## 🔍 Project Overview
+
+**ALBATROS** (**A**dvanced **L**attice-**B**oltzmann **A**nd **T**ime-accurate **R**ANS **O**verset **S**olver) is a C++/CUDA flow solver for rotors and airfoils. It runs on one GPU.
+
+* **Body grids:** body-fitted grids that turn with the blades, solved with an implicit compressible finite-difference method (TENO5) at y+ ≈ 1.
+* **Off-body grids:** fixed Cartesian boxes, solved with a compressible lattice Boltzmann method (D3Q19, HRR collision). The spacing doubles from box to box.
+* **Coupling:** the two solvers exchange flow variables by overset interpolation at every step.
+* **Turbulence models:** SST-IDDES (default), SST, SA and SA-IDDES.
+* **Rotor functions:** prescribed blade deformation, trim to a target thrust and hub moments, and a fuselage at rest beside the turning blades.
+* **Noise:** FW-H equation on the blade surface or on a permeable surface, computed on the GPU.
+
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/hart2_iso.jpg' | relative_url }}" alt="Vortices of the HART II rotor with fuselage">
+  <figcaption>HART II rotor with fuselage in descent, SST-IDDES: iso-surface of Q colored by the velocity relative to the free stream.</figcaption>
+</figure>
+
+## ✅ Validation
+
+Each result is compared with the test.
+
+<table>
+  <thead>
+    <tr><th>Case</th><th>Turbulence model</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Caradonna-Tung rotor in hover, tip Mach 0.439</td><td>SST</td><td>Thrust coefficient +3.3%, sectional lift within 5%</td></tr>
+    <tr><td>Caradonna-Tung rotor in hover, tip Mach 0.877</td><td>SST-IDDES</td><td>Thrust coefficient +12%, shock position within about 0.03 chord</td></tr>
+    <tr><td>HVAB rotor in hover, tip Mach 0.65, measured blade deformation</td><td>SST-IDDES</td><td>Thrust coefficient -1.7%, torque coefficient -4.1%, figure of merit +1.6%. The section load is about 20% low at 87 to 90% of the radius</td></tr>
+    <tr><td>HART II rotor in descent, trimmed, measured blade deformation, with fuselage</td><td>SST-IDDES</td><td>Blade-vortex interaction noise +1.8 dB on the advancing side and +0.2 dB on the retreating side. The mean section load at 87% of the radius is 12% low</td></tr>
+    <tr><td>UH-1H model rotor, tip Mach 0.88 to 0.92</td><td>SST-IDDES</td><td>Peak pressure of the high-speed impulsive noise -12 to +6%</td></tr>
+    <tr><td>Rod-airfoil, broadband noise</td><td>SST-IDDES</td><td>Band levels -4.7 to +1.0 dB, shedding Strouhal number 0.22 (test 0.19)</td></tr>
+    <tr><td>RAE 2822 airfoil, Mach 0.729</td><td>SST</td><td>Lift coefficient 0.7125 (test 0.743), shock at 0.52 chord (test 0.55)</td></tr>
+    <tr><td>Vortex crossing a grid boundary</td><td>none</td><td>Second-order convergence (order 1.98 to 1.99)</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/hvab_iso.jpg' | relative_url }}" alt="Vortices and vorticity of the HVAB rotor in hover">
+  <figcaption>HVAB rotor after 10 revolutions, SST-IDDES, 32.4 million nodes: iso-surface of Q and vorticity in a plane through the axis.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/rod_flow.jpg' | relative_url }}" alt="Flow of the rod-airfoil configuration">
+  <figcaption>Rod-airfoil configuration, SST-IDDES: instantaneous flow in the mid-span plane.</figcaption>
+</figure>
+
+## 🧪 Technical Skills Demonstrated
+* **Languages:** C++, CUDA, Python
+* **Methods:** Lattice Boltzmann method, implicit finite-difference schemes, overset grids, hybrid RANS/LES, FW-H acoustics
+* **Applications:** Rotor hover and forward flight, blade-vortex interaction noise, high-speed impulsive noise, broadband noise
