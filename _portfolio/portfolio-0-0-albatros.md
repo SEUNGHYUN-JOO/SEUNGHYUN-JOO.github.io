@@ -1,6 +1,6 @@
 ---
 title: "ALBATROS: Hybrid Lattice-Boltzmann and RANS Overset Solver"
-excerpt: "A C++/CUDA flow solver for rotors, wings and airfoils (private repository, version 1.0.0). Body-fitted grids that turn with the blades are solved with an implicit compressible finite-difference method, the wake is solved with a compressible lattice Boltzmann method on Cartesian boxes, and the two are coupled by overset interpolation. It computes hover, forward flight, landing, rotor noise and transonic wings on one GPU."
+excerpt: "A C++/CUDA flow solver for rotors, wings and airfoils (private repository, version 1.0.0). Body-fitted grids that turn with the blades are solved with an implicit compressible finite-difference method, the wake is solved with a compressible lattice Boltzmann method on Cartesian boxes, and the two are coupled by overset interpolation. It computes hover, forward flight, landing, rotor noise, transonic wings and the separated flow behind a car shape on one GPU."
 collection: portfolio
 permalink: /portfolio/portfolio-7-albatros/
 ---
@@ -46,6 +46,7 @@ The results are compared with tests. The ground effect is compared with a formul
     <tr><td>Rod-airfoil, broadband noise</td><td>SST-IDDES</td><td>Band levels -4.7 to +1.0 dB, shedding Strouhal number 0.22 (test 0.19)</td></tr>
     <tr><td>Rotor above the ground, hub height 0.5 to 4 radii</td><td>SST-IDDES</td><td>Thrust ratio within 4% of the formula of Cheeseman and Bennett</td></tr>
     <tr><td>CRM wing-body, Mach 0.85, lift coefficient 0.5</td><td>SST-IDDES</td><td>Drag coefficient 0.0254 (test 0.0256, OVERFLOW 0.0254), angle of attack 2.40° (test 2.79°)</td></tr>
+    <tr><td>Ahmed body above the ground, slant angle 25°</td><td>SST-IDDES</td><td>Separation at the upper edge of the slant as in the test. The flow attaches again 74 mm ahead of the base (test 83 to 103 mm)</td></tr>
     <tr><td>RAE 2822 airfoil, Mach 0.729</td><td>SST</td><td>Lift coefficient 0.7125 (test 0.743), shock at 0.52 chord (test 0.55)</td></tr>
     <tr><td>Transition on flat plates, T3A and T3A-</td><td>SST with transition model</td><td>Onset 18% and 9% ahead of the test</td></tr>
     <tr><td>Vortex crossing a grid boundary</td><td>none</td><td>Second-order convergence (order 1.98 to 1.99)</td></tr>
@@ -67,7 +68,17 @@ The results are compared with tests. The ground effect is compared with a formul
   <figcaption>CRM wing-body at Mach 0.85, SST-IDDES, 13.76 million nodes: surface pressure and skin friction.</figcaption>
 </figure>
 
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/ahmed_shape.png' | relative_url }}" alt="Shape and surface grids of the Ahmed body">
+  <figcaption>Ahmed body, slant angle 25°: shape and surface grids.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/ahmed25.png' | relative_url }}" alt="Mean flow and pressure of the Ahmed body against the test">
+  <figcaption>Ahmed body, slant angle 25°, SST-IDDES, 20.8 million nodes: mean streamwise velocity, velocity profiles and pressure. Test: H. Lienhart and S. Becker (2003), ERCOFTAC Classic Collection. IDDES: E. Guilmineau et al. (2016).</figcaption>
+</figure>
+
 ## 🧪 Technical Skills Demonstrated
 * **Languages:** C++, CUDA, Python
 * **Methods:** Lattice Boltzmann method, implicit finite-difference schemes, overset grids, hybrid RANS/LES, FW-H acoustics
-* **Applications:** Rotor hover and forward flight, ground effect and landing, transonic wings, blade-vortex interaction noise, high-speed impulsive noise, broadband noise
+* **Applications:** Rotor hover and forward flight, ground effect and landing, transonic wings, separated flow behind a car shape, blade-vortex interaction noise, high-speed impulsive noise, broadband noise
