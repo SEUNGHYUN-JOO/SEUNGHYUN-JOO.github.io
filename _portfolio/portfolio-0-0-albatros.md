@@ -74,8 +74,8 @@ The results are compared with tests. The ground effect is compared with a formul
 </figure>
 
 <figure>
-  <img src="{{ '/assets/images/portfolio-7-albatros/ahmed25.png' | relative_url }}" alt="Mean flow and pressure of the Ahmed body against the test">
-  <figcaption>Ahmed body, slant angle 25°, SST-IDDES, 20.8 million nodes: mean streamwise velocity, velocity profiles and pressure. Test: H. Lienhart and S. Becker (2003), ERCOFTAC Classic Collection. IDDES: E. Guilmineau et al. (2016).</figcaption>
+  <img src="{{ '/assets/images/portfolio-7-albatros/ahmed25_flow.png' | relative_url }}" alt="Mean flow of the Ahmed body against the test">
+  <figcaption>Ahmed body, slant angle 25°, SST-IDDES, 20.8 million nodes: mean streamwise velocity and velocity profiles. Test: H. Lienhart and S. Becker (2003), ERCOFTAC Classic Collection. IDDES: E. Guilmineau et al. (2016).</figcaption>
 </figure>
 
 ## 🧪 Technical Skills Demonstrated
