@@ -13,6 +13,7 @@ permalink: /portfolio/portfolio-7-albatros/
 
 * **Body grids:** body-fitted grids that turn with the blades, solved with an implicit compressible finite-difference method (TENO5) at y+ ≈ 1.
 * **Off-body grids:** fixed Cartesian boxes, solved with a compressible lattice Boltzmann method (D3Q19, HRR collision). The spacing doubles from box to box.
+* **Adaptive refinement (after version 1.0.0):** cubic blocks of 8 x 8 x 8 nodes are placed where the vorticity is large and move with it during the run.
 * **Coupling:** the two solvers exchange flow variables by overset interpolation at every step.
 * **Turbulence models:** SST-IDDES (default), SST, SA and SA-IDDES. The transition model of Langtry and Menter (2009) is an option.
 * **Rotor functions:** prescribed blade deformation, trim to a target thrust and hub moments, a fuselage at rest beside the turning blades, a no-slip ground, and a hub that moves along a given path.
@@ -27,6 +28,11 @@ permalink: /portfolio/portfolio-7-albatros/
 <figure>
   <img src="{{ '/assets/images/portfolio-7-albatros/landing.gif' | relative_url }}" alt="Flow of a landing rotor in the plane through the shaft">
   <figcaption>Caradonna-Tung rotor landing from 1.5 to 0.5 radii above a no-slip ground, SST-IDDES, 17.0 million nodes: flow in the plane through the shaft.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/portfolio-7-albatros/rings.gif' | relative_url }}" alt="Two vortex rings followed by refined grid blocks">
+  <figcaption>Adaptive refinement: two vortex rings and the blocks that follow them, no turbulence model, 4.5 to 5.0 million nodes. The same box with the finest spacing everywhere would need 221 million.</figcaption>
 </figure>
 
 ## ✅ Validation
